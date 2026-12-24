@@ -1,8 +1,8 @@
 // Service worker: guarda o app para funcionar offline.
-// O build troca 3c18ab5b6691 por um hash do conteúdo; cada versão tem o seu cache.
+// O build troca 67dde7533f99 por um hash do conteúdo; cada versão tem o seu cache.
 // Versão nova é instalada em segundo plano e só passa a valer quando o app é
 // aberto de novo (sem skipWaiting): uma lista em preparo nunca some por atualização.
-const CACHE = "exame-3c18ab5b6691";
+const CACHE = "exame-67dde7533f99";
 const ARQUIVOS = ["./", "index.html", "manifest.webmanifest",
   "icone-192.png", "icone-512.png", "icone-mascaravel.png", "icone-apple.png"];
 
@@ -19,7 +19,7 @@ async function guardar() {
     if (!r.ok) throw new Error("faltou " + a);
     return [await r.blob(), r.headers.get("content-type")];
   }));
-  for (const [b] of corpos.slice(0, 2)) if (!(await b.text()).includes("3c18ab5b6691")) throw new Error("a página ainda é de outra versão");
+  for (const [b] of corpos.slice(0, 2)) if (!(await b.text()).includes("67dde7533f99")) throw new Error("a página ainda é de outra versão");
   const c = await caches.open(CACHE);
   await Promise.all(corpos.map(([b, tipo], i) => c.put(ARQUIVOS[i], new Response(b, { headers: { "content-type": tipo } }))));
 }
